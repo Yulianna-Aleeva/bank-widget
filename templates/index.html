@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang='ru'>
+<head>
+    <meta charset='UTF-8'>
+    <title>АРИФМОС — Анализ банковских операций</title>
+    <link rel='stylesheet' href='/static/style.css'>
+</head>
+<body>
+<div class='container'>
+    <header class='header'>
+        <img src='/static/logo.png' alt='Арифмос'>
+        <div>
+            <h1>АРИФМОС</h1>
+            <p>Виджет-помощник для банковских транзакций</p>
+        </div>
+    </header>
+
+    <form class='panel' method='post' action='/' enctype='multipart/form-data'>
+        <div class='filters-grid'>
+            <div>
+                <label for='preset_file'>Источник данных (демо-файлы)</label>
+                <select id='preset_file' name='preset_file'>
+                    <option value='data/operations.json' {% if selected_preset==
+                    'data/operations.json' %}selected{% endif %}>JSON (operations.json)</option>
+                    <option value='data/transactions.csv' {% if selected_preset==
+                    'data/transactions.csv' %}selected{% endif %}>CSV (transactions.csv)</option>
+                    <option value='data/transactions_excel.xlsx' {% if selected_preset==
+                    'data/transactions_excel.xlsx' %}selected{% endif %}>Excel (transactions_excel.xlsx)</option>
+                </select>
+            </div>
+
+            <div>
+                <label for='upload_file'>Или загрузить свой файл</label>
+                <input type='file' id='upload_file' name='upload_file' accept='.json,.csv,.xlsx,.xls'>
+            </div>
+
+            <div>
+                <label for='status'>Статус операции</label>
+                <select id='status' name='status'>
+                    <option value='ALL' {% if status==
+                    'ALL' %}selected{% endif %}>Все статусы</option>
+                    <option value='EXECUTED' {% if status==
+                    'EXECUTED' %}selected{% endif %}>EXECUTED (Выполнена)</option>
+                    <option value='CANCELED' {% if status==
+                    'CANCELED' %}selected{% endif %}>CANCELED (Отменена)</option>
+                    <option value='PENDING' {% if status==
+                    'PENDING' %}selected{% endif %}>PENDING (Ожидает)</option>
+                </select>
+            </div>
+
+            <div>
+                <label for='sort_order'>Сортировка по дате</label>
+                <select id='sort_order' name='sort_order'>
+                    <option value='desc' {% if sort_order==
+                    'desc' %}selected{% endif %}>Сначала новые</option>
+                    <option value='asc' {% if sort_order==
+                    'asc' %}selected{% endif %}>Сначала старые</option>
+                    <option value='none' {% if sort_order==
+                    'none' %}selected{% endif %}>Без сортировки</option>
+                </select>
+            </div>
+
+            <div>
+                <label for='keyword'>Поиск по описанию</label>
+                <input type='text' id='keyword' name='keyword' value='{{ keyword }}'
+                       placeholder='Например: Перевод или Visa'>
+            </div>
+
+            <div class='checkbox-row'>
+                <input type='checkbox' id='only_rub' name='only_rub' value='true' {% if only_rub %}checked{% endif %}>
+                <label for='only_rub'>Только рубли (RUB)</label>
+            </div>
+        </div>
+
+        <button type='submit' class='btn'>Показать операции</button>
+    </form>
+
+    <div class='summary'>
+        <span>Найдено операций: {{ transactions|length }}</span>
+        <span>Источник: {{ source_name }}</span>
+    </div>
+
+    {% if transactions %}
+    <div class='tx-list'>
+        {% for tx in transactions %}
+        <div class='tx-card {{ tx.state|lower }}'>
+            <div>
+                <div class='tx-date'>{{ tx.formatted_date }}</div>
+                <div class='tx-desc'>{{ tx.description }}</div>
+                <div class='tx-accounts'>{{ tx.masked_from }} → {{ tx.masked_to }}</div>
+            </div>
+            <div class='tx-right'>
+                <div class='tx-amount'>{{ tx.amount_display }} {{ tx.currency_display }}</div>
+                <span class='badge {{ tx.state|lower }}'>{{ tx.state }}</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class='panel empty'>
+        По заданным фильтрам транзакции не найдены. Попробуйте изменить условия поиска.
+    </div>
+    {% endif %}
+</div>
+</body>
+</html>
