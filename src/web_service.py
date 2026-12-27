@@ -12,26 +12,31 @@ from src.widget import get_date, mask_account_card
 
 
 def _format_card(tx: Dict[str, Any]) -> Dict[str, Any]:
-    op = tx.get('operationAmount')
-    is_dict = isinstance(op, dict)
+    op = tx.get("operationAmount")
+    if isinstance(op, dict):
+        amount = op.get("amount", "")
+        currency = op.get("currency", {}).get("code", "")
+    else:
+        amount = tx.get("amount", "")
+        currency = tx.get("currency_code", "")
     return {
-        'formatted_date': get_date(str(tx.get('date') or '')) if tx.get('date') else '',
-        'description': tx.get('description', 'Без описания'),
-        'masked_from': mask_account_card(str(tx['from'])) if tx.get('from') else 'Не указан',
-        'masked_to': mask_account_card(str(tx['to'])) if tx.get('to') else 'Не указан',
-        'amount_display': op.get('amount', '') if is_dict else tx.get('amount', ''),
-        'currency_display': op.get('currency', {}).get('code', '') if is_dict else tx.get('currency_code', ''),
-        'state': str(tx.get('state') or 'UNKNOWN').upper(),
+        "formatted_date": get_date(str(tx.get("date") or "")) if tx.get("date") else "",
+        "description": tx.get("description", "Без описания"),
+        "masked_from": mask_account_card(str(tx["from"])) if tx.get("from") else "Не указан",
+        "masked_to": mask_account_card(str(tx["to"])) if tx.get("to") else "Не указан",
+        "amount_display": amount,
+        "currency_display": currency,
+        "state": str(tx.get("state") or "UNKNOWN").upper(),
     }
 
 
 async def load_and_filter(
-        preset_file: str,
-        upload_file: Optional[UploadFile],
-        status: str,
-        sort_order: str,
-        only_rub: bool,
-        keyword: str,
+    preset_file: str,
+    upload_file: Optional[UploadFile],
+    status: str,
+    sort_order: str,
+    only_rub: bool,
+    keyword: str,
 ) -> tuple[List[Dict[str, Any]], str]:
     if upload_file and upload_file.filename:
         with tempfile.NamedTemporaryFile(delete=False, suffix=Path(upload_file.filename).suffix.lower()) as tmp:
@@ -45,13 +50,13 @@ async def load_and_filter(
     else:
         raw, source_name = load_transactions(preset_file), Path(preset_file).name
 
-    result = [tx for tx in raw if tx.get('state')]
-    if status != 'ALL':
+    result = [tx for tx in raw if tx.get("state")]
+    if status != "ALL":
         result = filter_by_state(result, status)
-    if sort_order in ('desc', 'asc'):
-        result = sort_by_date(result, reverse=(sort_order == 'desc'))
+    if sort_order in ("desc", "asc"):
+        result = sort_by_date(result, reverse=(sort_order == "desc"))
     if only_rub:
-        result = list(filter_by_currency(result, 'RUB'))
+        result = list(filter_by_currency(result, "RUB"))
     if keyword.strip():
         result = process_bank_search(result, keyword.strip())
 

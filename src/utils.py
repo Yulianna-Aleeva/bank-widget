@@ -8,7 +8,7 @@ OperationsList = List[Dict[str, Any]]
 # Настройка логирования для модуля src.utils
 logger = logging.getLogger("src.utils")
 logger.setLevel(logging.DEBUG)
-os.makedirs('logs', exist_ok=True)
+os.makedirs("logs", exist_ok=True)
 file_handler = logging.FileHandler("logs/utils.log", mode="w", encoding="utf-8")
 file_handler.setLevel(logging.DEBUG)
 file_formatter = logging.Formatter("%(asctime)s %(name)-12s %(levelname)-8s: %(message)s")
