@@ -1,0 +1,244 @@
+/* === ГЛАВНАЯ ПАЛИТРА ЦВЕТОВ === */
+:root {
+    --bg-beige: #f5f0e6;        /* Тёплый светло-бежевый (общий фон страницы) */
+    --card-bg: #ffffff;         /* Белый (фон карточек и панели фильтров) */
+    --emerald-dark: #0f3d36;    /* Глубокий тёмно-изумрудный (шапка и заголовки) */
+    --emerald-main: #1b5e54;    /* Изумрудный основной (кнопки и рамки) */
+    --emerald-light: #e6f0ed;   /* Светло-мятный (фон плашки статуса EXECUTED) */
+    --gold-accent: #b89656;     /* Благородное золото (рамка шапки и статус PENDING) */
+    --text-main: #1e2d2b;       /* Тёмно-графитовый (основной текст) */
+    --text-muted: #5a6d6a;      /* Серо-зелёный приглушённый (даты и номера счетов) */
+    --border-color: #dcd3c2;    /* Песочно-бежевый (тонкие границы карточек и полей) */
+}
+
+/* === СБРОС ОТСТУПОВ ДЛЯ ВСЕХ ЭЛЕМЕНТОВ === */
+* { box-sizing: border-box; }
+
+/* === ОБЩИЙ ФОН И ШРИФТ СТРАНИЦЫ === */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background-color: var(--bg-beige); /* Тёплый светло-бежевый */
+    color: var(--text-main);           /* Тёмно-графитовый */
+}
+
+/* === ЦЕНТРАЛЬНЫЙ КОНТЕЙНЕР (ОГРАНИЧЕНИЕ ШИРИНЫ) === */
+.container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 28px 20px 60px;
+}
+
+/* === ШАПКА САЙТА (ВЕРХНИЙ ИЗУМРУДНЫЙ БЛОК) === */
+.header {
+    background-color: var(--emerald-dark); /* Глубокий тёмно-изумрудный */
+    color: var(--bg-beige);                /* Светло-бежевый текст */
+    border-radius: 14px;
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border: 1px solid var(--gold-accent);  /* Золотая рамка */
+    margin-bottom: 24px;
+}
+
+/* === ЛОГОТИП В ШАПКЕ === */
+.header img {
+    height: 68px;
+    border-radius: 8px;
+    border: 1px solid rgba(184, 150, 86, 0.5); /* Полупрозрачный золотой контур */
+}
+
+/* === ГЛАВНЫЙ ЗАГОЛОВОК «АРИФМОС» В ШАПКЕ === */
+.header h1 {
+    margin: 0 0 4px;
+    font-size: 24px;
+    letter-spacing: 1px;
+    color: #A8D8CE; /* Мятный светлый */
+}
+
+/* === ПОДЗАГОЛОВОК ПОД НАЗВАНИЕМ В ШАПКЕ === */
+.header p {
+    margin: 0;
+    font-size: 14px;
+    color: #cfe0dc; /* Бледно-бирюзовый */
+}
+
+/* === БЕЛАЯ ПАНЕЛЬ С ФОРМОЙ ФИЛЬТРОВ === */
+.panel {
+    background-color: var(--card-bg);      /* Белый */
+    border: 1px solid var(--border-color); /* Песочно-бежевая рамка */
+    border-radius: 12px;
+    padding: 22px 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 14px rgba(15, 61, 54, 0.06); /* Лёгкая изумрудная тень */
+}
+
+/* === СЕТКА ДЛЯ РАСПОЛОЖЕНИЯ ПОЛЕЙ ФИЛЬТРОВ === */
+.filters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+/* === ПОДПИСИ НАД ПОЛЯМИ ВВОДА === */
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--emerald-dark); /* Глубокий тёмно-изумрудный */
+    margin-bottom: 6px;
+}
+
+/* === ВЫПАДАЮЩИЕ СПИСКИ, ТЕКСТОВОЕ ПОЛЕ И ВЫБОР ФАЙЛА === */
+select, input[type='text'], input[type='file'] {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--border-color); /* Песочно-бежевая рамка */
+    border-radius: 8px;
+    font-size: 14px;
+    background-color: #fcfaf6;             /* Молочно-кремовый фон поля */
+    color: var(--text-main);               /* Тёмно-графитовый текст */
+}
+
+/* === БЛОК ГАЛОЧКИ «ТОЛЬКО РУБЛИ (RUB)» === */
+.checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-top: 24px;
+}
+
+/* === САМА ГАЛОЧКА (ЧЕКБОКС) === */
+.checkbox-row input {
+    width: auto;
+    accent-color: var(--emerald-main); /* Изумрудный цвет галочки */
+}
+
+/* === ТЕКСТ РЯДОМ С ГАЛОЧКОЙ === */
+.checkbox-row label {
+    margin: 0;
+    cursor: pointer;
+}
+
+/* === КНОПКА «ПОКАЗАТЬ ОПЕРАЦИИ» === */
+.btn {
+    background-color: var(--emerald-main); /* Изумрудный основной */
+    color: #ffffff;                        /* Белый текст */
+    border: none;
+    padding: 11px 24px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* === КНОПКА «ПОКАЗАТЬ ОПЕРАЦИИ» ПРИ НАВЕДЕНИИ КУРСОРА === */
+.btn:hover {
+    background-color: var(--emerald-dark); /* Глубокий тёмно-изумрудный */
+}
+
+/* === СТРОКА СЧЁТЧИКА «НАЙДЕНО ОПЕРАЦИЙ» И «ИСТОЧНИК» === */
+.summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    font-weight: 600;
+    color: var(--emerald-dark); /* Глубокий тёмно-изумрудный */
+}
+
+/* === КОНТЕЙНЕР СПИСКА ВСЕХ КАРТОЧЕК ОПЕРАЦИЙ === */
+.tx-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* === ОДНА КАРТОЧКА ТРАНЗАКЦИИ (ПО УМОЛЧАНИЮ — EXECUTED) === */
+.tx-card {
+    background-color: var(--card-bg);           /* Белый фон карточки */
+    border: 1px solid var(--border-color);      /* Песочно-бежевая рамка */
+    border-left: 4px solid var(--emerald-main); /* Изумрудная полоска слева */
+    border-radius: 10px;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+/* === ЛЕВАЯ ПОЛОСКА КАРТОЧКИ ДЛЯ ОТМЕНЁННОЙ ОПЕРАЦИИ (CANCELED) === */
+.tx-card.canceled {
+    border-left-color: #a84a4a; /* Приглушённый бордово-красный */
+}
+
+/* === ЛЕВАЯ ПОЛОСКА КАРТОЧКИ ДЛЯ ОЖИДАЮЩЕЙ ОПЕРАЦИИ (PENDING) === */
+.tx-card.pending {
+    border-left-color: var(--gold-accent); /* Благородное золото */
+}
+
+/* === ДАТА ОПЕРАЦИИ В КАРТОЧКЕ === */
+.tx-date {
+    font-size: 13px;
+    color: var(--text-muted); /* Серо-зелёный приглушённый */
+    margin-bottom: 4px;
+}
+
+/* === НАЗВАНИЕ / ОПИСАНИЕ ОПЕРАЦИИ В КАРТОЧКЕ === */
+.tx-desc {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+/* === СТРОКА СЧЕТОВ И КАРТ (ОТКУДА -> КУДА) === */
+.tx-accounts {
+    font-size: 14px;
+    color: var(--text-muted); /* Серо-зелёный приглушённый */
+}
+
+/* === ПРАВАЯ КОЛОНКА В КАРТОЧКЕ (СУММА И СТАТУС) === */
+.tx-right {
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* === СУММА И ВАЛЮТА ОПЕРАЦИИ === */
+.tx-amount {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--emerald-dark); /* Глубокий тёмно-изумрудный */
+    margin-bottom: 4px;
+}
+
+/* === ПЛАШКА СТАТУСА ПО УМОЛЧАНИЮ (EXECUTED) === */
+.badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    background-color: var(--emerald-light); /* Светло-мятный фон */
+    color: var(--emerald-dark);             /* Тёмно-изумрудный текст */
+}
+
+/* === ПЛАШКА СТАТУСА «CANCELED» === */
+.badge.canceled {
+    background-color: #f8e6e6; /* Бледно-розовый фон */
+    color: #8c2f2f;            /* Тёмно-красный текст */
+}
+
+/* === ПЛАШКА СТАТУСА «PENDING» === */
+.badge.pending {
+    background-color: #f7f0df; /* Светло-золотистый фон */
+    color: #8a6928;            /* Тёмно-золотистый текст */
+}
+
+/* === СООБЩЕНИЕ, ЕСЛИ ОПЕРАЦИИ НЕ НАЙДЕНЫ === */
+.empty {
+    text-align: center;
+    padding: 32px;
+    color: var(--text-muted); /* Серо-зелёный приглушённый */
+}
