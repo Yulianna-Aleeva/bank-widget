@@ -1,0 +1,9 @@
+.git
+.gitignore
+.venv
+.idea
+__pycache__
+logs
+logs.log
+.env
+.coverage
